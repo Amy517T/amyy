@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AéroMaison</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>AéroMaison</h1>
+        <p>Pilotage, tâches, 20 outils et pièces modulaires.</p>
+      </div>
+      <div class="row">
+        <span class="pill" id="activeCount">0 / 20 actifs</span>
+        <span class="pill" id="flightStatus">Vol stationnaire</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="head">
+        <h2>1. Pilotage de vol</h2>
+        <div class="row" id="flightModes">
+          <button type="button" data-mode="Vol stationnaire" class="active">Stationnaire</button>
+          <button type="button" data-mode="Croisière éco">Croisière éco</button>
+          <button type="button" data-mode="Atterrissage doux">Atterrissage</button>
+          <button type="button" id="pauseFlightBtn">Pause vol</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>Altitude</small><strong id="liveAlt">1 200 m</strong></div>
+        <div class="stat"><small>Vitesse</small><strong id="liveSpd">0 km/h</strong></div>
+        <div class="stat"><small>Cap</small><strong id="liveHdg">0° (N)</strong></div>
+        <div class="stat"><small>Batterie</small><strong id="liveBat">92.0 %</strong></div>
+      </div>
+      <div class="flight-grid">
+        <div class="stack">
+          <label>Altitude cible <strong id="altTargetVal">1 200 m</strong></label>
+          <input type="range" id="altRange" min="0" max="5000" step="50" value="1200" />
+          <label>Vitesse cible <strong id="spdTargetVal">0 km/h</strong></label>
+          <input type="range" id="spdRange" min="0" max="320" step="5" value="0" />
+          <label>Cap cible <strong id="hdgTargetVal">0°</strong></label>
+          <input type="range" id="hdgRange" min="0" max="355" step="5" value="0" />
+          <div class="row">
+            <button type="button" data-turn="-15">-15°</button>
+            <button type="button" data-turn="15">+15°</button>
+            <button type="button" data-alt="-200">-200 m</button>
+            <button type="button" data-alt="200">+200 m</button>
+            <button type="button" id="centerBtn">Recentrer</button>
+          </div>
+        </div>
+        <div class="radar-box">
+          <canvas id="radar" width="380" height="200"></canvas>
+          <p class="muted" id="coordsText">Position : X 0.0 km · Y 0.0 km</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>2. Tâches automatisées</h2>
+        <button type="button" id="clearDoneBtn">Nettoyer terminées</button>
+      </div>
+      <form class="form-3" id="addTaskForm">
+        <input type="text" id="taskTitle" placeholder="Nouvelle tâche..." required />
+        <select id="taskAssignee">
+          <option value="Nora (Pilote IA)">Nora (Pilote IA)</option>
+          <option value="Sami (Énergie)">Sami (Énergie)</option>
+          <option value="Drones toit">Drones toit</option>
+          <option value="Serre IA">Serre IA</option>
+        </select>
+        <button type="submit" class="active">Lancer</button>
+      </form>
+      <div class="stack" id="tasksList"></div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>3. Outils et fonctionnalités (20)</h2>
+        <div class="row" id="categoryFilters"></div>
+      </div>
+      <div class="tools-grid" id="toolsGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="head"><h2>4. Pièces modulaires</h2></div>
+      <form class="form-2" id="addRoomForm">
+        <input type="text" id="roomName" placeholder="Ex. Serre flottante..." required />
+        <button type="submit" class="active">Ajouter</button>
+      </form>
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="head"><h2>Journal de bord</h2></div>
+      <div class="log" id="eventLog"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
